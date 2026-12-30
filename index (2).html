@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كامبريدج سيتي - المدرسة الإلكترونية | نظام متابعة الحضور</title>
+  <style>
+    :root {
+      --bg-dark: #061325;
+      --card-bg: rgba(6, 19, 37, 0.88);
+      --border-gold: #c8a24a;
+      --border-cyan: #2ab7f5;
+      --text-light: #f4f7fb;
+      --text-muted: #b9c7da;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      min-height: 100vh;
+    }
+
+    /* إخفاء وإظهار الشاشات */
+    .screen {
+      display: none;
+      min-height: 100vh;
+      width: 100%;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+    }
+
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(6, 19, 37, 0.58);
+      z-index: 0;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* الشاشة 1: الواجهة الخارجية */
+    #screen-cover {
+      background-image: url("cover.jpg");
+    }
+
+    .cover-box {
+      margin: auto;
+      text-align: center;
+      background: var(--card-bg);
+      border: 1px solid var(--border-cyan);
+      border-radius: 12px;
+      padding: 32px 24px;
+      max-width: 420px;
+      width: 100%;
+    }
+
+    .cover-box h1 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      color: var(--text-light);
+    }
+
+    .cover-box p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    /* شريط التنقل بعد الدخول */
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+    }
+
+    .nav-title {
+      font-size: 1.05rem;
+      font-weight: bold;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: transparent;
+      color: var(--text-light);
+      border: 1px solid var(--border-cyan);
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .btn:hover,
+    .btn.primary {
+      background: var(--border-cyan);
+      color: #041020;
+      font-weight: bold;
+    }
+
+    .btn.gold {
+      border-color: var(--border-gold);
+    }
+
+    .btn.gold:hover {
+      background: var(--border-gold);
+      color: #041020;
+    }
+
+    /* الشاشة 2: الإدارة / المدير */
+    #screen-admin {
+      background-image: url("admin.jpg");
+    }
+
+    /* الشاشة 3: الفصول والحضور */
+    #screen-classes {
+      background-image: url("classes.jpg");
+    }
+
+    /* الإطار المركزي للمحتوى */
+    .panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border-cyan);
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: auto;
+      margin-bottom: 20px;
+    }
+
+    .panel h2 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+      color: var(--border-gold);
+    }
+
+    .placeholder-text {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================
+       1. الواجهة الخارجية (cover.jpg)
+       ========================= -->
+  <section id="screen-cover" class="screen active">
+    <div class="overlay"></div>
+    <div class="content">
+      <div class="cover-box">
+        <h1>مدارس ورياض كامبريدج سيتي العالمية</h1>
+        <p>نظام متابعة الحضور والغياب</p>
+        <button class="btn primary" onclick="showScreen('screen-admin')">دخول إلى النظام</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       2. قسم المدير / الإدارة (admin.jpg)
+       ========================= -->
+  <section id="screen-admin" class="screen">
+    <div class="overlay"></div>
+    <div class="content">
+      <nav class="top-nav">
+        <div class="nav-title">كامبريدج سيتي - الإدارة</div>
+        <div class="nav-buttons">
+          <button class="btn primary" onclick="showScreen('screen-admin')">الإدارة</button>
+          <button class="btn" onclick="showScreen('screen-classes')">الفصول والحضور</button>
+          <button class="btn gold" onclick="showScreen('screen-cover')">خروج</button>
+        </div>
+      </nav>
+
+      <div class="panel">
+        <h2>لوحة الإدارة</h2>
+        <p class="placeholder-text">
+          هذا القسم جاهز لملخص الإدارة أو الإحصائيات الأساسية حسب ما تحدده في الخطوة القادمة.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       3. قسم الفصول والحضور (classes.jpg)
+       ========================= -->
+  <section id="screen-classes" class="screen">
+    <div class="overlay"></div>
+    <div class="content">
+      <nav class="top-nav">
+        <div class="nav-title">كامبريدج سيتي - الفصول والحضور</div>
+        <div class="nav-buttons">
+          <button class="btn" onclick="showScreen('screen-admin')">الإدارة</button>
+          <button class="btn primary" onclick="showScreen('screen-classes')">الفصول والحضور</button>
+          <button class="btn gold" onclick="showScreen('screen-cover')">خروج</button>
+        </div>
+      </nav>
+
+      <div class="panel">
+        <h2>جدول الحضور والغياب</h2>
+        <p class="placeholder-text">
+          هنا سنضع جدول الحضور والغياب (الاسم، الصف، الحالة، التاريخ، ملاحظات) مع البحث وفلتر الصف والتصدير في الخطوة القادمة.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // دالة بسيطة للتنقل بين الشاشات الثلاث فقط
+    function showScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(function (el) {
+        el.classList.remove('active');
+      });
+      document.getElementById(screenId).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
